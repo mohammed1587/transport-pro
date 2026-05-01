@@ -1,0 +1,45 @@
+# ══════════════════════════════════════════════════════
+# terraform.tfvars.example
+# Copier en terraform.tfvars et adapter les valeurs
+# NE JAMAIS committer terraform.tfvars dans git !
+# ══════════════════════════════════════════════════════
+
+aws_region  = "eu-west-1"
+environment = "dev"
+project     = "transportpro"
+
+# Réseau
+vpc_cidr             = "10.0.0.0/16"
+availability_zones   = ["eu-west-1a", "eu-west-1b", "eu-west-1c"]
+private_subnet_cidrs = ["10.0.1.0/24", "10.0.2.0/24", "10.0.3.0/24"]
+public_subnet_cidrs  = ["10.0.101.0/24", "10.0.102.0/24", "10.0.103.0/24"]
+
+# EKS
+eks_cluster_version    = "1.29"
+eks_node_instance_type = "t3.medium"
+eks_node_min_size      = 2
+eks_node_max_size      = 10
+eks_node_desired_size  = 3
+
+# RDS
+rds_instance_class        = "db.t3.medium"
+rds_engine_version        = "16.2"
+rds_allocated_storage     = 20
+rds_max_allocated_storage = 100
+rds_backup_retention_days = 7
+rds_db_name               = "auth_db"
+rds_username              = "transportpro"
+
+# Redis
+redis_node_type       = "cache.t3.micro"
+redis_num_cache_nodes = 1
+redis_engine_version  = "7.0"
+
+# Kafka (MSK)
+msk_instance_type  = "kafka.t3.small"
+msk_kafka_version  = "3.6.0"
+msk_broker_count   = 3
+msk_ebs_volume_size = 20
+
+# ECR
+ecr_image_retention_count = 10

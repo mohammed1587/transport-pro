@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.27.xsd">
+    <changeSet id="003-create-outbox-events" author="transportpro" labels="schema" context="!test">
+        <preConditions onFail="MARK_RAN"><not><tableExists tableName="outbox_events"/></not></preConditions>
+        <createTable tableName="outbox_events">
+            <column name="id" type="UUID"><constraints primaryKey="true" nullable="false"/></column>
+            <column name="aggregate_type" type="VARCHAR(100)"><constraints nullable="false"/></column>
+            <column name="event_type" type="VARCHAR(100)"><constraints nullable="false"/></column>
+            <column name="payload" type="TEXT"><constraints nullable="false"/></column>
+            <column name="created_at" type="TIMESTAMPTZ" defaultValueComputed="NOW()"><constraints nullable="false"/></column>
+            <column name="published" type="BOOLEAN" defaultValueBoolean="false"><constraints nullable="false"/></column>
+            <column name="published_at" type="TIMESTAMPTZ"/>
+        </createTable>
+        <createIndex tableName="outbox_events" indexName="idx_outbox_published"><column name="published"/></createIndex>
+        <rollback><dropTable tableName="outbox_events"/></rollback>
+    </changeSet>
+</databaseChangeLog>

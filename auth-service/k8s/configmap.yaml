@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: auth-service-config
+  namespace: transportpro
+data:
+  redis-host: "redis-service"
+  kafka-bootstrap-servers: "kafka-service:9092"
+  keycloak-issuer-uri: "http://keycloak-service:8080/realms/transportpro"
+  server-port: "8081"

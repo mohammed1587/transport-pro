@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.27.xsd">
+    <changeSet id="006-seed-initial-data" author="transportpro" labels="seed" context="local,ci">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">SELECT COUNT(*) FROM users WHERE role = 'SUPER_ADMIN'</sqlCheck>
+        </preConditions>
+        <insert tableName="users">
+            <column name="id"               value="00000000-0000-0000-0000-000000000001"/>
+            <column name="email"            value="admin@transportpro.com"/>
+            <column name="password_hash"    value="$2a$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewnVJ5HMFBOP.kBW"/>
+            <column name="role"             value="SUPER_ADMIN"/>
+            <column name="status"           value="ACTIVE"/>
+            <column name="created_by"       value="00000000-0000-0000-0000-000000000001"/>
+            <column name="last_modified_by" value="00000000-0000-0000-0000-000000000001"/>
+        </insert>
+        <rollback>
+            <delete tableName="users"><where>id = '00000000-0000-0000-0000-000000000001'</where></delete>
+        </rollback>
+    </changeSet>
+</databaseChangeLog>

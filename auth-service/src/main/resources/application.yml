@@ -1,0 +1,74 @@
+spring:
+  application:
+    name: auth-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/auth_db}
+    username: ${DB_USERNAME:transportpro}
+    password: ${DB_PASSWORD:transportpro}
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+  jpa:
+    hibernate.ddl-auto: validate
+    show-sql: false
+    properties.hibernate.dialect: org.hibernate.dialect.PostgreSQLDialect
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.xml
+    enabled: true
+  data.redis:
+    host: ${REDIS_HOST:localhost}
+    port: ${REDIS_PORT:6379}
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      acks: all
+      retries: 3
+      properties.enable.idempotence: true
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${KEYCLOAK_ISSUER_URI:http://localhost:8080/realms/transportpro}
+
+keycloak:
+  server-url: ${KEYCLOAK_URL:http://localhost:8080}
+  realm: ${KEYCLOAK_REALM:transportpro}
+  client-id: ${KEYCLOAK_CLIENT_ID:auth-service}
+  client-secret: ${KEYCLOAK_CLIENT_SECRET:secret}
+
+server:
+  port: ${SERVER_PORT:8081}
+  tomcat:
+    threads:
+      virtual: true  # Virtual Threads Java 21
+
+management:
+  endpoints.web.exposure.include: health,info,metrics,prometheus
+  endpoint.health.show-details: always
+  metrics.export.prometheus.enabled: true
+
+outbox:
+  relay.delay-ms: 5000
+
+cors:
+  allowed-origins: ${CORS_ORIGINS:http://localhost:4200}
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      keycloak:
+        slidingWindowSize: 10
+        failureRateThreshold: 50
+        waitDurationInOpenState: 30s
+  retry:
+    instances:
+      keycloak:
+        maxAttempts: 3
+        waitDuration: 1s
+
+logging:
+  level:
+    com.transportpro: DEBUG
+    org.springframework.security: INFO
+  pattern:
+    console: "%d{HH:mm:ss} [%thread] %-5level [%X{correlationId}] %logger{36} - %msg%n"

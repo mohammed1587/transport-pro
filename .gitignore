@@ -1,0 +1,56 @@
+# ── Maven ────────────────────────────────────────────
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+*.zip
+*.tar.gz
+*.rar
+
+# ── Spring Boot ──────────────────────────────────────
+*.log
+logs/
+spring-shell.log
+
+# ── IDE ──────────────────────────────────────────────
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# ── Terraform ────────────────────────────────────────
+**/.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfstate.lock.info
+terraform.tfvars
+*.auto.tfvars
+.terraform.lock.hcl
+crash.log
+override.tf
+override.tf.json
+
+# ── Docker ───────────────────────────────────────────
+.docker/
+
+# ── Secrets / Credentials ────────────────────────────
+*.env
+.env
+.env.*
+application-local.yml
+application-local.properties
+application-secrets.yml
+*-credentials.json
+*.pem
+*.key
+*.p12
+*.jks
+
+# ── OS ───────────────────────────────────────────────
+Thumbs.db
